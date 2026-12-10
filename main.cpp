@@ -53,7 +53,18 @@ int main() {
             break;
         }
 
-        if (choice >= 1 && choice <= 8) {
+        // browse all products
+        if (choice == 1) {
+
+            for (unsigned int i =0; i < products.size(); i++){
+                cout << products[i].sku << " ";
+                cout << products[i].name << " ";
+                cout << products[i].category << " ";
+                cout << products[i].price <<" ";
+                cout << products[i].stock << endl;
+            }
+        }
+        else if(choice >= 2 && choice <= 8){
             cout << "Coming soon" << endl;
         }
 
