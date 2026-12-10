@@ -6,6 +6,7 @@
 #include <iostream>
 #include <fstream>
 #include <vector>
+#include <iomanip>
 
 using namespace std;
 
@@ -56,14 +57,27 @@ int main() {
         // browse all products
         if (choice == 1) {
 
-            for (unsigned int i =0; i < products.size(); i++){
-                cout << products[i].sku << " ";
-                cout << products[i].name << " ";
-                cout << products[i].category << " ";
-                cout << products[i].price <<" ";
-                cout << products[i].stock << endl;
+            cout << left << setw(8) << "SKU";
+            cout << setw(50) << "Name";
+            cout << setw(15) << "Category";
+            cout << setw(10) << "Price";
+            cout << setw(10) << "Stock" << endl;
+            
+            cout << left << setw(8) << "---";
+            cout << setw(50) << "----";
+            cout << setw(15) << "--------";
+            cout << setw(10) << "-----";
+            cout << setw(10) << "-----" << endl;
+
+            for (unsigned int i = 0; i < products.size(); i++) {
+                cout << setw(8) << products[i].sku;
+                cout << setw(50) << products[i].name;
+                cout << setw(15) << products[i].category;
+                cout << setw(10) << fixed << setprecision(2) << products[i].price;
+                cout << setw(10) << products[i].stock << endl;
             }
         }
+
         else if(choice >= 2 && choice <= 8){
             cout << "Coming soon" << endl;
         }
